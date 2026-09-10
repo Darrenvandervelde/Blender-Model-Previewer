@@ -1,95 +1,127 @@
-# PR #5: Add System Diagnostics Panel
+# Pull Request Templates
 
-## Status
-✅ **Ready to merge** — clean state, no CI checks required, mergeable
+This repository provides standard Pull Request templates for bug fixes, new features, and documentation updates.
+
+## Bug Report
+```md
+> Use this template when submitting a Pull Request that fixes a bug or unexpected behaviour.
+
+### Title
+
+Provide a clear and concise title describing the bug fix.
+
+### Bug Description
+
+Describe the bug and explain what is currently happening.
+
+### Steps to Reproduce
+
+1. Go to `...`
+2. Click on `...`
+3. Scroll down to `...`
+4. Observe the error
+
+### Expected Behaviour
+
+Describe what you expected to happen.
+
+### Screenshots / Logs
+
+If applicable, add screenshots, error messages, error codes, or console logs that help explain the issue.
+
+### Environment
+
+- OS: [e.g. Windows, macOS, Linux]
+- Blender Version: [e.g. 4.0]
+- App Version: [e.g. v1.0.0]
+
+### Scope
+
+- [ ] Bug Fix
+
+### Testing
+
+- [ ] Tests completed
+- [ ] Bug has been reproduced and verified as fixed
 
 ---
-
-## Summary
-
-This PR adds a **System Diagnostics panel** that displays real-time model information when files are loaded. The implementation tracks and displays:
-
-- **Status**: Shows "LOADING..." or "LOADED"
-- **Model Name**: File name of the loaded model
-- **Polygon Count**: Total polygons (formatted with commas)
-- **Vertex Count**: Total vertices (formatted with commas)
-
----
-
-## Changes Overview
-
-**Scope:** 1 file changed, +44 additions, −0 deletions  
-**File:** `index.js`
-
-### DOM Element References (Lines 24-27)
-```javascript
-const metaStatus = document.getElementById("meta-status");
-const metaName = document.getElementById("meta-name");
-const metaPolys = document.getElementById("meta-polys");
-const metaVerts = document.getElementById("meta-verts");
 ```
 
-### New Function: updateModelInfo() (Lines 311-333)
-Traverses the loaded model's geometry to calculate:
-- **Polygon Count**: Handles both indexed and non-indexed geometry
-  - Indexed: `geometry.index.count / 3`
-  - Non-indexed: `geometry.attributes.position.count / 3`
-- **Vertex Count**: Total vertices from `geometry.attributes.position.count`
+## Feature Request
+```md
+Use this template when proposing a new feature, improvement, or enhancement.
 
-Updates the DOM with formatted numbers using `toLocaleString()` for readability.
+### Title
 
-### Integration Points
+Provide a clear and concise title describing the proposed feature.
 
-**1. Load Start (Lines 352-355)** - Initialize loading state:
-```javascript
-metaStatus.textContent = "LOADING...";
-metaName.textContent = file.name;
-metaPolys.textContent = "---";
-metaVerts.textContent = "---";
+### Feature Description
+
+Describe the proposed feature or enhancement.
+
+### Use Case / Motivation
+
+Explain why this feature is needed and what problem it solves.
+
+Example:
+
+> As a user, I want to be able to `...` so that `...`.
+
+### Proposed Solution
+
+Describe how you envision the feature working and how it could be implemented.
+
+### Alternatives Considered
+
+Describe any alternative solutions, approaches, or features that were considered.
+
+### Scope
+
+- [ ] New Feature
+- [ ] Enhancement
+
+### Testing
+
+- [ ] Tests completed
+- [ ] Feature has been tested
+- [ ] Existing functionality has been verified
 ```
 
-**2. Load Complete (Line 404)** - Populate diagnostics after model processing:
-```javascript
-updateModelInfo(file.name, currentModel);
+## Documentation Update
+
+```md
+Use this template when submitting changes to the project's documentation.
+
+### Documentation Update Type
+
+- [ ] README update
+- [ ] Code comments / JSDoc
+- [ ] New User Guide / Wiki Page
+- [ ] API Documentation
+
+### Description of Changes
+
+Explain which sections of the documentation were added, updated, or removed and why.
+
+### Related Issue / Pull Request
+
+Link to any related issues or Pull Requests.
+
+Example:
+
+Closes #123
+
+---
+
+## Pull Request Checklist
+
+Before submitting a Pull Request, make sure the following have been checked:
+
+- [ ] Code follows the project's coding standards
+- [ ] Changes have been tested
+- [ ] Documentation has been updated where required
+- [ ] No unnecessary files or changes have been included
+- [ ] Commit messages are clear and descriptive
+- [ ] Related issues have been linked
+- [ ] Pull Request description clearly explains the changes
 ```
-
----
-
-## Code Quality Assessment
-
-### ✅ Strengths
-- **Well-documented**: Includes JSDoc comments explaining the function purpose and parameters
-- **Follows existing patterns**: Integrates seamlessly with current code structure
-- **Proper geometry handling**: Correctly processes both indexed and non-indexed geometry types
-- **User-friendly formatting**: Uses `toLocaleString()` for readable large numbers (e.g., "1,234,567")
-- **Non-destructive**: Only adds functionality, doesn't modify or remove existing code
-- **Correct lifecycle**: Updates display at optimal moments (load start and post-processing)
-
-### ✅ Implementation Details
-- Polygon calculation correctly divides by 3 (triangles = indices/3)
-- Vertex counting is consistent across geometry types
-- DOM references are fetched once at module initialization
-- All new elements are integrated into existing loading flow
-
----
-
-## Merge Readiness
-
-| Aspect | Status |
-|--------|--------|
-| **Functionality** | ✅ Complete |
-| **Code Quality** | ✅ High |
-| **Tests** | N/A |
-| **CI Checks** | ✅ No failures |
-| **Merge Conflicts** | ✅ None |
-| **Branch Status** | ✅ Clean |
-
----
-
-## Recommendation
-
-**✅ READY TO MERGE**
-
-This is a focused, well-implemented feature addition that enhances user visibility into model diagnostics without introducing technical debt or breaking changes. The code follows project conventions and integrates cleanly with existing functionality.
-
-**No action required** — this PR is ready for production.
