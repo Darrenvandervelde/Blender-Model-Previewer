@@ -15,7 +15,6 @@ Blender Model Previewer is a desktop application built on the Electron framework
 .
 ├── .github/workflows
 ├                  └── webpack.yml         # Workflow setup for the deployment of the node.js packages on a ubuntu-latest also runing the latest build commands.
-├
 ├── assets/              # Branding assets, UI graphics, and application poster
 ├── index.html           # Frontend application viewport shell
 ├── index.js             # Three.js core engine, scene initialization, lights, and render loops
